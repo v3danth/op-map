@@ -21,6 +21,8 @@ class City(NamedTuple):
     listing_names: tuple[str, ...]
     # Ward outlines with census population, where someone has published them.
     wards_url: str | None = None
+    # Where listing sites pin an address they could not place, as (lat, lng): the city's middle, not a home.
+    stand_in_points: tuple[tuple[float, float], ...] = ()
 
     @property
     def bbox(self) -> tuple[float, float, float, float]:
@@ -51,6 +53,7 @@ CITIES: dict[str, City] = {
             utm_epsg=32643,
             dry_season="2026-02-01/2026-03-31",
             listing_names=("Bangalore",),
+            stand_in_points=((12.9716, 77.5946),),
             wards_url=(
                 "https://raw.githubusercontent.com/datameet/Municipal_Spatial_Data"
                 "/master/Bangalore/BBMP_oldWards.geojson"
@@ -66,6 +69,7 @@ CITIES: dict[str, City] = {
             utm_epsg=32643,
             dry_season="2026-02-01/2026-03-31",
             listing_names=("Mumbai",),
+            stand_in_points=((19.0760, 72.8777),),
         ),
         City(
             key="delhi",
@@ -78,6 +82,7 @@ CITIES: dict[str, City] = {
             dry_season="2026-02-01/2026-03-31",
             # The box takes in the edges of Gurgaon and Noida, which the listings file separately.
             listing_names=("Delhi", "Gurgaon", "Noida", "Noida-1"),
+            stand_in_points=((28.6353, 77.2250),),
         ),
         City(
             key="chennai",
@@ -89,6 +94,7 @@ CITIES: dict[str, City] = {
             utm_epsg=32644,
             dry_season="2026-02-01/2026-03-31",
             listing_names=("Chennai",),
+            stand_in_points=((13.0604, 80.2496),),
         ),
         City(
             key="hyderabad",
@@ -100,6 +106,7 @@ CITIES: dict[str, City] = {
             utm_epsg=32644,
             dry_season="2026-02-01/2026-03-31",
             listing_names=("Hyderabad",),
+            stand_in_points=((17.3850, 78.4867),),
         ),
     )
 }

@@ -127,14 +127,14 @@ def listing_signals(city: City, centres: pd.DataFrame, pois: pd.DataFrame) -> pd
     logger.info("%d restaurants placed on the map, %d from the second list", len(eateries), len(eateries_alt))
     sales = market.sales(fetch.shared_path("sales"), city)
     priced = {
-        "rent_per_sqft": market.rents(fetch.shared_path("rents"), city),
-        "home_price_per_sqft": sales[~sales["is_plot"]],
-        "land_price_per_sqft": sales[sales["is_plot"]],
+        "rent_per_sqft": market.one_per_place(market.rents(fetch.shared_path("rents"), city)),
+        "home_price_per_sqft": market.one_per_place(sales[~sales["is_plot"]]),
+        "land_price_per_sqft": market.one_per_place(sales[sales["is_plot"]]),
         "rent_per_sqft_alt": gazetteer.locate(
             market.named_rents(fetch.shared_path("rents_alt"), city), {}, localities
         ),
     }
-    logger.info("listings placed: %s", {key: len(listings) for key, listings in priced.items()})
+    logger.info("priced places: %s", {key: len(listings) for key, listings in priced.items()})
     columns = {
         "dining_cost": dining.dining_cost(centres, eateries, city) if len(eateries) else None,
         "dining_cost_alt": dining.dining_cost(centres, eateries_alt, city) if len(eateries_alt) else None,

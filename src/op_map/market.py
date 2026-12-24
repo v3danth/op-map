@@ -18,15 +18,30 @@ KERNEL_RADIUS_M = 1000
 MIN_LISTING_WEIGHT = 5
 # Listings outside the middle of the city's range are mostly typing mistakes.
 TRIM_QUANTILE = 0.01
+# Listings this close (in degrees, about 50 m) to a city's stand-in point were never really placed.
+STAND_IN_REACH = 0.0005
+# Positions that agree to this many decimals (about 10 m) are one place.
+PLACE_DIGITS = 4
 SALE_COLUMNS = ["City_name", "Latitude", "Longitude", "Price_num", "Size_num", "is_plot", "Property_status"]
 UNDER_CONSTRUCTION = "Under Construction"
 RENT_COLUMNS = ["latitude", "longitude", "rent", "property_size"]
 NAMED_RENT_COLUMNS = ["City", "Area Locality", "Rent", "Size"]
 
 
+def at_stand_in(frame: pd.DataFrame, city: City) -> pd.Series:
+    """Rows pinned to the city's middle for want of an address; they make central land look cheap."""
+    pinned = pd.Series(False, index=frame.index)
+    for lat, lng in city.stand_in_points:
+        pinned |= (frame["lat"] - lat).abs().lt(STAND_IN_REACH) & (frame["lng"] - lng).abs().lt(
+            STAND_IN_REACH
+        )
+    return pinned
+
+
 def in_city(frame: pd.DataFrame, city: City) -> pd.Series:
-    """Rows whose position falls inside the city's box."""
-    return frame["lat"].between(city.south, city.north) & frame["lng"].between(city.west, city.east)
+    """Rows with a real position inside the city's box."""
+    inside = frame["lat"].between(city.south, city.north) & frame["lng"].between(city.west, city.east)
+    return inside & ~at_stand_in(frame, city)
 
 
 def trimmed(frame: pd.DataFrame) -> pd.DataFrame:
@@ -70,6 +85,15 @@ def named_rents(path: Path, city: City) -> pd.DataFrame:
         {"per_sqft": raw["Rent"] / raw["Size"], "area": raw["Area Locality"].map(normalise), "postcode": None}
     )
     return trimmed(frame)
+
+
+def one_per_place(listings: pd.DataFrame) -> pd.DataFrame:
+    """One typical price for each position, so a seller repeating an advert cannot set an area's price.
+
+    Only for listings with their own position: those placed by name share one per locality.
+    """
+    places = [listings["lat"].round(PLACE_DIGITS), listings["lng"].round(PLACE_DIGITS)]
+    return listings[["lat", "lng", "per_sqft"]].groupby(places).median().reset_index(drop=True)
 
 
 def price_near(centres: pd.DataFrame, listings: pd.DataFrame, city: City) -> np.ndarray:

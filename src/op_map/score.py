@@ -219,7 +219,7 @@ SIGNALS: tuple[Signal, ...] = (
         0.0,
         "prices",
         1,
-        "Asking rent in NoBroker listings from 2017-18.",
+        "Asking rent in NoBroker listings from 2017-18, each location counted once.",
     ),
     Signal(
         "home_price_per_sqft",
@@ -229,7 +229,7 @@ SIGNALS: tuple[Signal, ...] = (
         0.0,
         "prices",
         0,
-        "Asking price of flats and houses in Makaan listings.",
+        "Asking price of flats and houses in Makaan listings, each location counted once.",
     ),
     Signal(
         "land_price_per_sqft",
@@ -239,7 +239,7 @@ SIGNALS: tuple[Signal, ...] = (
         0.0,
         "prices",
         0,
-        "Asking price of residential plots in Makaan listings.",
+        "Asking price of residential plots in Makaan listings, each location counted once.",
     ),
     Signal(
         "home_price_gap",

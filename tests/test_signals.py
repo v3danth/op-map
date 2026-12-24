@@ -152,6 +152,13 @@ def test_prices_are_averaged_on_a_log_scale() -> None:
     ] == pytest.approx(10000)
 
 
+def test_a_repeated_advert_counts_as_one_place() -> None:
+    adverts = pd.DataFrame({"lat": [12.93] * 12, "lng": [77.61] * 12, "per_sqft": [1400.0] * 12})
+    others = pd.DataFrame({"lat": [12.94, 12.95], "lng": [77.61, 77.61], "per_sqft": [20000.0, 30000.0]})
+    placed = market.one_per_place(pd.concat([adverts, others], ignore_index=True))
+    assert sorted(placed["per_sqft"]) == [1400, 20000, 30000]
+
+
 def test_extreme_listing_prices_are_trimmed() -> None:
     frame = pd.DataFrame({"per_sqft": [*np.linspace(5000, 6000, 200), 1.0, 9e9, np.inf]})
     kept = market.trimmed(frame)["per_sqft"]
@@ -358,6 +365,13 @@ def test_records_outside_the_city_box_are_left_out() -> None:
     place = city("bangalore")
     here = [(ORIGIN_LAT, ORIGIN_LNG)] * records.MIN_RECORDS_FOR_A_CITY
     assert len(records.inside(records_at([*here, (28.6, 77.2)]), place)) == len(here)
+
+
+def test_listings_pinned_to_the_city_centre_are_left_out() -> None:
+    for place in CITIES.values():
+        lat, lng = place.stand_in_points[0]
+        listings = records_at([(lat, lng), (lat + 0.01, lng)])
+        assert market.in_city(listings, place).tolist() == [False, True], place.key
 
 
 def test_a_few_stray_records_do_not_count_as_covering_a_city() -> None:
