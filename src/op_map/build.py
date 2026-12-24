@@ -75,6 +75,8 @@ def cell_totals(
         street_plan = [streets.junction_sums(seg), streets.alignment_sums(seg), streets.wiggle_sums(seg)]
     with timed("street width"):
         widths = buildings.street_width_sums(roofs, samples, city)
+    if not fetch.canopy_height_paths(city):
+        logger.warning("no tree-height tiles for %s: scoring without tree cover", city.name)
     with timed("tree cover"):
         greenery = [
             raster_sums(fetch.ndvi_paths(city), canopy.canopy_sums),

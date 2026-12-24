@@ -14,6 +14,9 @@ from .partial import download
 # station's own address, and says nothing about where the case happened.
 MAX_RECORDS_AT_ONE_POINT = 20
 POSITION_DIGITS = 5
+# A record set covers a city only if it has this many records there. A state's
+# file always has a few stray positions in other states; they are not coverage.
+MIN_RECORDS_FOR_A_CITY = 1000
 
 
 def fetch_columns(url: str, member: str, columns: dict[str, str]) -> pd.DataFrame:
@@ -32,8 +35,9 @@ def fetch_columns(url: str, member: str, columns: dict[str, str]) -> pd.DataFram
 
 
 def inside(rows: pd.DataFrame, city: City) -> pd.DataFrame:
-    """The records that fall in the city box."""
-    return rows[rows["lat"].between(city.south, city.north) & rows["lng"].between(city.west, city.east)]
+    """The records in the city box; none when there are too few to mean the city is covered."""
+    found = rows[rows["lat"].between(city.south, city.north) & rows["lng"].between(city.west, city.east)]
+    return found if len(found) >= MIN_RECORDS_FOR_A_CITY else found.iloc[:0]
 
 
 def without_stand_ins(rows: pd.DataFrame) -> pd.DataFrame:

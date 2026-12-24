@@ -26,6 +26,9 @@ PREDICTOR_GROUPS = frozenset({"plan", "homes", "access"})
 BLOCK_RESOLUTION = 6
 FOLDS = 5
 MID_RANK = 50.0
+# A gap is reported only when the held-out fit explains at least this share of
+# the price spread; with a handful of listings the fit is noise and so is the gap.
+MIN_EXPLAINED = 0.15
 EXPECTED_PREFIX = "expected_"
 
 
@@ -57,6 +60,13 @@ def held_out_fit(inputs: np.ndarray, target: np.ndarray, folds: np.ndarray) -> n
     return predicted
 
 
+def explained(listed: np.ndarray, predicted: np.ndarray) -> float:
+    """The share of the spread in listed values the predictions account for; NaN with nothing to compare."""
+    both = ~np.isnan(listed) & ~np.isnan(predicted)
+    spread = ((listed[both] - listed[both].mean()) ** 2).sum() if both.any() else 0.0
+    return float(1 - ((listed[both] - predicted[both]) ** 2).sum() / spread) if spread > 0 else float("nan")
+
+
 def gaps(frame: pd.DataFrame, ranks: pd.DataFrame) -> pd.DataFrame:
     """Per scored hexagon: the price its signals suggest, and how far below it the listings are, in %."""
     inputs, folds = design(ranks), block_folds(ranks.index)
@@ -66,6 +76,8 @@ def gaps(frame: pd.DataFrame, ranks: pd.DataFrame) -> pd.DataFrame:
             continue
         listed = frame.loc[ranks.index, price].to_numpy()
         expected = np.exp(held_out_fit(inputs, np.log(listed), folds))
+        if not explained(np.log(listed), np.log(expected)) >= MIN_EXPLAINED:
+            continue
         columns[f"{EXPECTED_PREFIX}{price}"] = expected
         columns[gap] = 100 * (1 - listed / expected)
     return pd.DataFrame(columns, index=ranks.index)
@@ -78,7 +90,5 @@ def fit_quality(frame: pd.DataFrame) -> dict[str, float]:
         expected = f"{EXPECTED_PREFIX}{price}"
         if expected not in frame:
             continue
-        both = frame[[price, expected]].dropna()
-        listed, predicted = np.log(both[price]), np.log(both[expected])
-        quality[price] = float(1 - ((listed - predicted) ** 2).sum() / ((listed - listed.mean()) ** 2).sum())
+        quality[price] = explained(np.log(frame[price].to_numpy()), np.log(frame[expected].to_numpy()))
     return quality

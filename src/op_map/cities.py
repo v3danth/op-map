@@ -56,6 +56,51 @@ CITIES: dict[str, City] = {
                 "/master/Bangalore/BBMP_oldWards.geojson"
             ),
         ),
+        City(
+            key="mumbai",
+            name="Mumbai",
+            west=72.77,
+            south=18.88,
+            east=73.10,
+            north=19.30,
+            utm_epsg=32643,
+            dry_season="2026-02-01/2026-03-31",
+            listing_names=("Mumbai",),
+        ),
+        City(
+            key="delhi",
+            name="Delhi",
+            west=76.84,
+            south=28.40,
+            east=77.35,
+            north=28.88,
+            utm_epsg=32643,
+            dry_season="2026-02-01/2026-03-31",
+            # The box takes in the edges of Gurgaon and Noida, which the listings file separately.
+            listing_names=("Delhi", "Gurgaon", "Noida", "Noida-1"),
+        ),
+        City(
+            key="chennai",
+            name="Chennai",
+            west=80.05,
+            south=12.85,
+            east=80.33,
+            north=13.25,
+            utm_epsg=32644,
+            dry_season="2026-02-01/2026-03-31",
+            listing_names=("Chennai",),
+        ),
+        City(
+            key="hyderabad",
+            name="Hyderabad",
+            west=78.25,
+            south=17.25,
+            east=78.65,
+            north=17.60,
+            utm_epsg=32644,
+            dry_season="2026-02-01/2026-03-31",
+            listing_names=("Hyderabad",),
+        ),
     )
 }
 

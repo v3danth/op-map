@@ -169,8 +169,8 @@ def fetch_shared() -> None:
             download(url, part)
 
 
-def fetch_all(city: City) -> None:
-    """Download everything the feature step needs."""
+def fetch_core(city: City) -> None:
+    """Download everything a city needs to be built, leaving out the slow tree-height tiles."""
     fetch_shared()
     for where, fetcher in TRIMMED_RECORDS:
         if not where().exists():
@@ -186,5 +186,10 @@ def fetch_all(city: City) -> None:
     fetch_detected_buildings(city)
     if not ndvi_paths(city):
         imagery.fetch_ndvi(city)
-    canopy_height.fetch(city)
     fetch_osm(city)
+
+
+def fetch_all(city: City) -> None:
+    """Download everything, the tree-height tiles last: they take about twenty minutes each."""
+    fetch_core(city)
+    canopy_height.fetch(city)

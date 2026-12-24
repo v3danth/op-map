@@ -197,6 +197,21 @@ def test_percentiles_point_the_same_way_for_every_signal() -> None:
         assert richest == (2 if signal.higher_is_richer else 0), signal.key
 
 
+def test_tree_cover_is_scored_from_height_and_greenness_only_cross_checks() -> None:
+    signal = {s.key: s for s in score.SIGNALS}
+    assert signal["tree_cover"].weight > 0
+    assert signal["tree_cover_alt"].weight == 0
+    needed = ["crossroads", "junctions", "grid_cos", "grid_sin", "street_m", "wiggle_deg", "cardinal_m"]
+    needed += ["width_m", "width_samples", "log_area", "plot_outlines", "built_m2", "buildings"]
+    totals = pd.DataFrame({name: [1000.0] for name in needed}).assign(
+        window_cells=7.0, canopy_px=900.0, lived_px=1000.0, tall_px=200.0, height_px=1000.0
+    )
+    values = score.signals(totals).iloc[0]
+    assert values["tree_cover"] == pytest.approx(20)
+    assert values["tree_cover_alt"] == pytest.approx(90)
+    assert "tree_cover" not in score.signals(totals.drop(columns=["tall_px", "height_px"]))
+
+
 def test_composite_skips_missing_signals() -> None:
     ranks = pd.DataFrame({"a": [80.0, 40.0], "b": [np.nan, 100.0]})
     result = score.composite(ranks, {"a": 1.0, "b": 3.0})
@@ -341,8 +356,19 @@ def test_records_piled_on_one_position_are_dropped() -> None:
 
 def test_records_outside_the_city_box_are_left_out() -> None:
     place = city("bangalore")
-    rows = records_at([(ORIGIN_LAT, ORIGIN_LNG), (28.6, 77.2)])
-    assert len(records.inside(rows, place)) == 1
+    here = [(ORIGIN_LAT, ORIGIN_LNG)] * records.MIN_RECORDS_FOR_A_CITY
+    assert len(records.inside(records_at([*here, (28.6, 77.2)]), place)) == len(here)
+
+
+def test_a_few_stray_records_do_not_count_as_covering_a_city() -> None:
+    strays = records_at([(ORIGIN_LAT, ORIGIN_LNG)] * (records.MIN_RECORDS_FOR_A_CITY - 1))
+    assert records.inside(strays, city("bangalore")).empty
+
+
+def test_a_price_the_signals_cannot_explain_gets_no_gap() -> None:
+    frame, ranks = priced_frame()
+    noise = np.random.default_rng(1).uniform(1000, 9000, len(frame))
+    assert value.gaps(frame.assign(home_price_per_sqft=noise), ranks).empty
 
 
 @pytest.mark.parametrize("kind", list(crime.KINDS))
@@ -470,3 +496,12 @@ def test_underpriced_list_keeps_dear_looking_localities_that_list_for_less() -> 
     assert list(table.index) == ["Dear and cheap"]
     assert table.loc["Dear and cheap", "prices_cheaper"] == 1
     assert table.loc["Dear and cheap", "ward"] == "W"
+
+
+def test_a_page_credits_only_the_sources_its_city_has() -> None:
+    frame = pd.DataFrame({"score": [50.0], "tree_cover": [12.0], "crimes_per_km2": [np.nan]})
+    credited = webmap.sources(frame)
+    assert "Meta canopy height map" in credited
+    assert "Sentinel-2" not in credited
+    assert "Police" not in credited
+    assert "Makaan" not in credited

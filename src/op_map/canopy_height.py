@@ -16,6 +16,7 @@ from rasterio.windows import Window, from_bounds
 from rasterio.windows import transform as window_transform
 
 from .cities import City
+from .partial import completed
 
 logger = logging.getLogger(__name__)
 
@@ -83,6 +84,7 @@ def fetch(city: City) -> list[Path]:
         path = city.raw / f"canopy_height_{tile}.tif"
         if not path.exists():
             logger.info("downloading canopy height tile %s for %s", tile, city.name)
-            fetch_tile(tile, city, path)
+            with completed(path) as part:
+                fetch_tile(tile, city, part)
         paths.append(path)
     return paths

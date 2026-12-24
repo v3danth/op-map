@@ -21,14 +21,19 @@ ENDPOINTS = (
 USER_AGENT = "op-map/0.1 (urban form research script)"
 REQUEST_TIMEOUT_S = 600
 RETRY_WAIT_S = 20
-STREET_TILES_PER_SIDE = 2
+# How many times to go round the mirrors; the wait grows each round, since a busy
+# public server needs minutes, not seconds, to clear.
+RETRY_ROUNDS = 4
+# Small tiles with a modest memory request: a busy public server admits a query by
+# what it asks for, and turns away one that claims gigabytes.
+STREET_TILES_PER_SIDE = 3
 
 # Public streets a car can use. Service roads are left out because driveways
 # and parking aisles create junctions that say nothing about the street plan.
 STREET_CLASSES = "motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street"
 
 STREETS_QUERY = """
-[out:json][timeout:300][maxsize:2000000000];
+[out:json][timeout:180][maxsize:536870912];
 way["highway"~"^({classes})(_link)?$"]({bbox});
 out body qt;
 >;
@@ -120,7 +125,7 @@ Elements = list[dict[str, Any]]
 def run(query: str) -> Elements:
     """Run one Overpass query, trying each mirror in turn so one busy server does not stop the job."""
     errors: list[str] = []
-    for attempt, endpoint in enumerate(ENDPOINTS * 2):
+    for attempt, endpoint in enumerate(ENDPOINTS * RETRY_ROUNDS):
         try:
             response = requests.post(
                 endpoint,
@@ -133,7 +138,7 @@ def run(query: str) -> Elements:
         except (requests.RequestException, ValueError) as error:
             errors.append(f"{endpoint}: {error}")
             logger.warning("overpass attempt %d failed: %s", attempt + 1, error)
-            time.sleep(RETRY_WAIT_S)
+            time.sleep(RETRY_WAIT_S * (1 + attempt // len(ENDPOINTS)))
     raise RuntimeError("all Overpass mirrors failed: " + "; ".join(errors))
 
 

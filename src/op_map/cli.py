@@ -13,6 +13,7 @@ logger = logging.getLogger(__name__)
 
 EXAMPLES = """examples:
   op-map fetch bangalore    download streets, buildings, imagery and restaurants
+  op-map fetch-core delhi   the same without the slow tree-height tiles
   op-map build bangalore    compute the signals and the score
   op-map map bangalore      write the interactive map page
   op-map all bangalore      do all three in order
@@ -21,6 +22,10 @@ EXAMPLES = """examples:
 
 def run_fetch(place: City) -> None:
     fetch.fetch_all(place)
+
+
+def run_fetch_core(place: City) -> None:
+    fetch.fetch_core(place)
 
 
 def run_build(place: City) -> None:
@@ -41,6 +46,7 @@ def run_all(place: City) -> None:
 
 COMMANDS: dict[str, tuple[Callable[[City], None], str]] = {
     "fetch": (run_fetch, "download the raw data for a city"),
+    "fetch-core": (run_fetch_core, "download all but the slow tree-height tiles, enough to build a city"),
     "build": (run_build, "compute signals and scores from the raw data"),
     "map": (run_map, "write the interactive map page and a CSV of the hexagons"),
     "all": (run_all, "fetch, build and map"),

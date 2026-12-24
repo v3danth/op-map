@@ -128,12 +128,12 @@ SIGNALS: tuple[Signal, ...] = (
     Signal(
         "tree_cover",
         "Tree cover",
-        "% canopy",
+        "% under trees",
         True,
         2.0,
         "homes",
         0,
-        "Share of the ground around houses that is green in the dry season.",
+        "Share of the ground around houses under canopy at least 3 m tall, from Meta's canopy height map.",
     ),
     Signal(
         "park_km",
@@ -463,13 +463,13 @@ SIGNALS: tuple[Signal, ...] = (
     ),
     Signal(
         "tree_cover_alt",
-        "Tree cover, height map",
-        "% under trees",
+        "Greenness, satellite",
+        "% green",
         True,
         0.0,
         "checks",
         0,
-        "Share of the ground around houses under canopy at least 3 m tall, from Meta's canopy height map.",
+        "Share of the ground around houses green in the dry season; counts lawns, crops and scrub too.",
     ),
     Signal(
         "dining_cost_alt",
@@ -542,14 +542,15 @@ def signals(totals: pd.DataFrame) -> pd.DataFrame:
             "cardinal_share": 100 * ratio(totals["cardinal_m"], totals["street_m"], MIN_STREET_M),
             "street_width_m": ratio(totals["width_m"], totals["width_samples"], MIN_WIDTH_SAMPLES),
             "plot_size_m2": np.exp(ratio(totals["log_area"], totals["plot_outlines"], MIN_PLOT_OUTLINES)),
-            "tree_cover": 100 * ratio(totals["canopy_px"], totals["lived_px"], MIN_LIVED_PIXELS),
+            "tree_cover_alt": 100 * ratio(totals["canopy_px"], totals["lived_px"], MIN_LIVED_PIXELS),
             "built_share": totals["built_m2"] / (totals["window_cells"] * HEXAGON_M2),
             "buildings": totals["buildings"],
         }
     )
-    # The canopy-height map is a second opinion; a city can be scored before it has been downloaded.
+    # Trees are read from canopy height rather than greenness, which cannot tell a tree from a field.
+    # The height map is slow to download, so a city can be scored without it; the build warns when it is.
     if "tall_px" in totals:
-        frame["tree_cover_alt"] = 100 * ratio(totals["tall_px"], totals["height_px"], MIN_LIVED_PIXELS)
+        frame["tree_cover"] = 100 * ratio(totals["tall_px"], totals["height_px"], MIN_LIVED_PIXELS)
     km2 = totals["window_cells"] * HEXAGON_M2 / M2_PER_KM2
     for count in COUNTED_PER_KM2:
         if count in totals:

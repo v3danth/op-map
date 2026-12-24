@@ -38,15 +38,34 @@ CONTEXT_COLUMNS = (
     "upcoming_rail_km",
     "new_homes_share",
 )
-SOURCES = (
-    "Sources: OpenStreetMap (streets, stations, hospitals, institutions, offices, parks, lakes, localities); "
-    "Overture Maps and Google Open Buildings footprints; Sentinel-2 dry-season imagery; "
-    "a public Swiggy restaurant listing placed by PIN code; NoBroker rent listings (2017-18) and "
-    "Makaan sale listings. Crime and road accidents: Karnataka State Police case records, 2016-24. "
-    "Parking violations: Bengaluru Traffic Police reports, 2023-24. Wards and 2001 census residents: "
-    "DataMeet. Population second source: Kontur. Second sources: Overture Places, Meta canopy height map, "
-    "Meta Relative Wealth Index, Zomato and Magicbricks listings."
+# Where the numbers come from. Each source is named only on the page of a city
+# that has the column it feeds, so no page credits data it does not show.
+SOURCES: tuple[tuple[str, str], ...] = (
+    (
+        "score",
+        "OpenStreetMap (streets, stations, hospitals, institutions, offices, parks, lakes, localities)",
+    ),
+    ("plot_size_m2", "Overture Maps and Google Open Buildings footprints"),
+    ("tree_cover", "Meta canopy height map"),
+    ("dining_cost", "a public Swiggy restaurant listing placed by PIN code"),
+    ("home_price_per_sqft", "Makaan sale listings"),
+    ("rent_per_sqft", "NoBroker rent listings (2017-18)"),
+    ("crimes_per_km2", "Karnataka State Police case records, 2016-24 (crime and road accidents)"),
+    ("parking_fines_per_km2", "Bengaluru Traffic Police parking reports, 2023-24"),
+    ("ward", "DataMeet ward outlines with 2001 census residents"),
+    ("people_per_km2_alt", "Kontur population"),
+    ("hospitals_nearby_alt", "Overture Places"),
+    ("tree_cover_alt", "Sentinel-2 dry-season imagery"),
+    ("wealth_index", "Meta Relative Wealth Index"),
+    ("dining_cost_alt", "a Zomato listing"),
+    ("rent_per_sqft_alt", "Magicbricks rent listings (2022)"),
 )
+
+
+def sources(frame: pd.DataFrame) -> str:
+    """One sentence crediting the sources behind the columns this city has values for."""
+    used = [name for column, name in SOURCES if column in frame and frame[column].notna().any()]
+    return "Sources: " + "; ".join(used) + "."
 
 
 def map_path(city: City) -> Path:
@@ -112,7 +131,7 @@ def payload(frame: pd.DataFrame) -> dict[str, Any]:
         "neutral_groups": sorted(NEUTRAL_GROUPS),
         "expensive_quantile": EXPENSIVE_QUANTILE,
         "min_locality_cells": MIN_LOCALITY_CELLS,
-        "sources": SOURCES,
+        "sources": sources(scored),
     }
 
 

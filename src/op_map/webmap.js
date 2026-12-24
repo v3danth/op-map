@@ -469,8 +469,13 @@ function controls() {
     update({ view: { lat: centre.lat, lng: centre.lng, zoom: map.getZoom() } });
   });
 
+  // Name only the kinds of layer this city has; "(not in the score)" is dropped from each heading.
+  const extras = GROUPS.filter((g) => !g.signals.some((s) => s.weight > 0))
+    .map((g) => g.title.replace(/ \(.*\)$/, "").toLowerCase());
   $("summary").textContent = `${CELLS.length.toLocaleString("en-IN")} built-up hexagons, scored on street plan, ` +
-    `homes, greenery and access. Prices, crime, traffic and upcoming projects are layers to compare against.`;
+    `homes, greenery and access. Layers to compare against: ${extras.join(", ")}.`;
+  $("crime-note").hidden = !("crimes_per_km2" in VALUES);
+  $("gap-note").hidden = !HAS_GAP;
   $("min-cells").textContent = MIN_LOCALITY_CELLS;
   $("sources").textContent = DATA.sources;
 }
