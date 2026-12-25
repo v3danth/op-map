@@ -35,6 +35,11 @@ class City(NamedTuple):
         return DATA_ROOT / self.key / "raw"
 
     @property
+    def trees(self) -> Path:
+        """Folder for the greenness and tree-height rasters."""
+        return self.raw / "trees"
+
+    @property
     def derived(self) -> Path:
         """Folder for tables computed from the raw files."""
         return DATA_ROOT / self.key / "derived"

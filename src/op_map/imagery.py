@@ -76,7 +76,7 @@ def ndvi(item: Any, city: City) -> tuple[np.ndarray, Any, Any]:
 
 def fetch_ndvi(city: City) -> list[Path]:
     """Save one NDVI raster per satellite tile that touches the city."""
-    city.raw.mkdir(parents=True, exist_ok=True)
+    city.trees.mkdir(parents=True, exist_ok=True)
     paths: list[Path] = []
     for tile, item in clear_scenes(city).items():
         try:
@@ -87,7 +87,7 @@ def fetch_ndvi(city: City) -> list[Path]:
         if index.size == 0 or np.isnan(index).all():
             continue
         scaled = np.where(np.isnan(index), NDVI_NODATA, np.round(index * NDVI_SCALE)).astype(np.int16)
-        path = city.raw / f"ndvi_{tile}.tif"
+        path = city.trees / f"ndvi_{tile}.tif"
         with rasterio.open(
             path,
             "w",

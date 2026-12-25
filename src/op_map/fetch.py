@@ -14,36 +14,36 @@ logger = logging.getLogger(__name__)
 
 SHARED_RAW = DATA_ROOT / "shared" / "raw"
 HUGGING_FACE = "https://huggingface.co/datasets"
-# National or single-city files shared by every city: file name and where a public copy lives.
+# National or single-city files shared by every city: where each is kept and where a public copy lives.
 SHARED_FILES: dict[str, tuple[str, str]] = {
     # Swiggy restaurant listing: name, area, cost for two, address.
     "restaurants": (
-        "swiggy_restaurants.csv",
+        "restaurants/swiggy_restaurants.csv",
         f"{HUGGING_FACE}/keertana-sri/zomato-data/resolve/main/restaurant.csv",
     ),
     # Zomato listing for Bengaluru only; a second opinion on restaurant cost.
     "restaurants_alt": (
-        "zomato_bangalore.csv",
+        "restaurants/zomato_bangalore.csv",
         f"{HUGGING_FACE}/Yashavanth-L/BangaloreZomatoData.csv/resolve/main/BangaloreZomatoData.csv",
     ),
     # Makaan.com homes and plots for sale in eight cities, with positions.
     "sales": (
-        "makaan_sales.csv",
+        "prices/makaan_sales.csv",
         f"{HUGGING_FACE}/InsiyaMaryam/Makaan-data/resolve/main/Makaan_cleaned_final.csv",
     ),
     # NoBroker homes to let in Bengaluru, 2017-18, with positions.
     "rents": (
-        "nobroker_rent.csv",
+        "prices/nobroker_rent.csv",
         "https://raw.githubusercontent.com/hdkjain/rtu_hackathon_nobroker/master/newdata.csv",
     ),
     # Magicbricks homes to let in six cities, 2022, by locality name.
     "rents_alt": (
-        "magicbricks_rent.csv",
+        "prices/magicbricks_rent.csv",
         f"{HUGGING_FACE}/kidu14/House_Rent_Dataset/resolve/main/House_Rent_Dataset_Original.csv",
     ),
     # Meta Relative Wealth Index for India and Pakistan, from the Humanitarian Data Exchange.
     "wealth": (
-        "relative_wealth_index.csv",
+        "people/relative_wealth_index.csv",
         "https://data.humdata.org/dataset/76f2a2ea-ba50-40f5-b79c-db95d668b843/resource/"
         "977923ab-c65a-4203-b216-e4b7483d56a5/download/ind_pak_relative_wealth_index.csv",
     ),
@@ -63,7 +63,7 @@ OSM_LAYERS: dict[str, Callable[[City], overpass.Elements]] = {
 
 def osm_path(city: City, layer: str) -> Path:
     """Where one OpenStreetMap layer is stored."""
-    return city.raw / f"osm_{layer}.json.gz"
+    return city.raw / "openstreetmap" / f"{layer}.json.gz"
 
 
 def shared_path(name: str) -> Path:
@@ -73,22 +73,22 @@ def shared_path(name: str) -> Path:
 
 def crime_path() -> Path:
     """Located police case records, cut down to what the analysis reads."""
-    return SHARED_RAW / "karnataka_fir_points.parquet"
+    return SHARED_RAW / "police" / "karnataka_fir_points.parquet"
 
 
 def violations_path() -> Path:
     """Located traffic-police violation reports, cut down to what the analysis reads."""
-    return SHARED_RAW / "bengaluru_traffic_violations.parquet"
+    return SHARED_RAW / "police" / "bengaluru_traffic_violations.parquet"
 
 
 def population_path() -> Path:
     """Kontur's modelled residents per hexagon, for the whole country."""
-    return SHARED_RAW / "kontur_population_india.parquet"
+    return SHARED_RAW / "people" / "kontur_population_india.parquet"
 
 
 def wards_path(city: City) -> Path:
     """Ward outlines with census population."""
-    return city.raw / "wards.geojson"
+    return city.raw / "areas" / "wards.geojson"
 
 
 # Record sets that are trimmed as they are downloaded: where each is kept and what fetches it.
@@ -101,27 +101,27 @@ TRIMMED_RECORDS: tuple[tuple[Callable[[], Path], Callable[[Path], None]], ...] =
 
 def traced_buildings_path(city: City) -> Path:
     """Overture footprints: hand-traced where OpenStreetMap has them."""
-    return city.raw / "buildings.parquet"
+    return city.raw / "buildings" / "overture_buildings.parquet"
 
 
 def detected_buildings_path(city: City) -> Path:
     """Google Open Buildings footprints: machine-detected, near-complete."""
-    return city.raw / "open_buildings.parquet"
+    return city.raw / "buildings" / "google_buildings.parquet"
 
 
 def overture_places_path(city: City) -> Path:
     """Overture Places: a second list of hospitals, colleges and offices."""
-    return city.raw / "overture_places.parquet"
+    return city.raw / "places" / "overture_places.parquet"
 
 
 def ndvi_paths(city: City) -> list[Path]:
     """The greenness rasters already downloaded for the city."""
-    return sorted(city.raw.glob("ndvi_*.tif"))
+    return sorted(city.trees.glob("ndvi_*.tif"))
 
 
 def canopy_height_paths(city: City) -> list[Path]:
     """The canopy-height rasters already downloaded for the city."""
-    return sorted(city.raw.glob("canopy_height_*.tif"))
+    return sorted(city.trees.glob("canopy_height_*.tif"))
 
 
 def fetch_osm(city: City) -> None:

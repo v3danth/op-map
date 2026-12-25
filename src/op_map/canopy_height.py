@@ -78,10 +78,10 @@ def fetch_tile(tile: str, city: City, path: Path) -> None:
 
 def fetch(city: City) -> list[Path]:
     """Download every canopy-height tile over the city that is not already saved."""
-    city.raw.mkdir(parents=True, exist_ok=True)
+    city.trees.mkdir(parents=True, exist_ok=True)
     paths = []
     for tile in tiles(city):
-        path = city.raw / f"canopy_height_{tile}.tif"
+        path = city.trees / f"canopy_height_{tile}.tif"
         if not path.exists():
             logger.info("downloading canopy height tile %s for %s", tile, city.name)
             with completed(path) as part:
