@@ -10,7 +10,7 @@ The files are in `data/`, which is not on GitHub. `op-map fetch <city>` download
 | `data/shared/raw/` | Files covering several cities, sorted into `prices`, `restaurants`, `people` and `police` |
 | `data/<city>/raw/` | Files for one city, sorted into `openstreetmap`, `buildings`, `places`, `trees` and `areas` |
 | `data/<city>/derived/` | The computed table behind each map |
-| `out/` | The finished maps and ranking tables (not on GitHub) |
+| `out/` | The finished maps and ranking tables |
 | `results/` | Saved findings and this catalogue |
 
 ## Shared files

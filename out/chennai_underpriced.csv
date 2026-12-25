@@ -1,0 +1,60 @@
+locality,rank,score,expected_home_price_per_sqft,home_price_per_sqft,home_price_gap,expected_land_price_per_sqft,land_price_per_sqft,land_price_gap,rent_per_sqft,metro_km,upcoming_rail_km,new_homes_share,hexagons,taluk,district,prices_cheaper,prices_known
+Nandambakkam,1,59.01,9155.47,6461.71,29.31,8261.57,5962.09,27.13,,0.44,0.29,28.85,15,Alandur,Chennai District,2,2
+Vijayalakshmi Puram,2,57.65,7652.46,5495.61,28.14,5884.2,3750.31,36.23,,5.43,0.73,25.69,4,Ambattur,Chennai District,2,2
+West Tambaram,3,59.72,7717.54,5636.11,26.82,5315.68,3110.03,41.18,,7.96,0.73,76.32,22,Tambaram,Chengalpattu,2,2
+Nazarethpuram,4,61.65,10298.73,7554.95,26.68,9095.45,5503.77,38.63,,0.37,0.28,39.18,5,Alandur,Chennai District,2,2
+Korattur,5,49.62,8364.54,6305.37,24.28,6581.81,5726.75,11.53,,2.3,1.83,47.25,11,Ambattur,Chennai District,2,2
+St. Thomas Mount Cantonment,6,57.31,9730.69,7488.87,23.03,8813.02,5608.02,38.79,,0.44,0.29,47.9,11,Alandur,Chennai District,2,2
+Sholinganallur,7,59.22,8412.11,6456.68,22.74,6275.48,5087.71,17.44,,0.82,0.41,34.17,38,Sholinganallur,Chennai District,2,2
+Ramapuram,8,61.2,8522.4,6702.73,21.06,7559.06,7541.01,-0.22,,0.58,0.45,36.12,17,Maduravoyal,Chennai District,1,2
+Manapakkam,9,55.25,7856.08,6140.91,20.83,7018.27,6264.8,9.28,,0.98,0.91,45.27,12,Alandur,Chennai District,2,2
+Karapakkam,10,55.98,7957.89,6340.76,20.08,5948.45,5399.49,8.54,,1.69,0.43,26.67,27,Sholinganallur,Chennai District,2,2
+New Colony,11,58.8,7742.2,6329.04,18.61,5708.14,5199.32,8.46,,4.16,1.09,36.26,18,Pallavaram,Chengalpattu,2,2
+Adambakkam,12,69.4,9378.14,7651.21,18.31,7776.38,8829.1,-13.56,,1.65,1.11,49.53,5,Velachery,Chennai District,1,2
+Anna Nagar West,13,78.08,11484.53,9610.91,16.25,10481.83,7189.95,31.44,,0.69,0.5,28.25,8,Ambattur,Chennai District,2,2
+Labour Colony,14,63.13,10384.82,8768.96,15.52,8743.79,,,,0.52,1.18,26.98,6,Guindy,Chennai District,1,1
+AGS Officers Colony,15,60.77,8639.07,7399.34,14.24,6797.36,8056.78,-18.71,,2.4,1.67,43.22,9,Velachery,Chennai District,1,2
+Padi,16,62.49,9579.56,8211.84,14.0,7549.27,6213.47,16.91,,0.71,0.41,31.72,6,Ambattur,Chennai District,2,2
+Golden Colony,17,67.99,9500.05,8254.28,12.99,8629.49,5813.99,32.52,,2.07,0.19,39.11,6,Ambattur,Chennai District,2,2
+TNHB Colony,18,58.52,9137.52,7955.11,12.49,7018.79,7192.92,-4.03,,1.78,1.36,43.73,18,Velachery,Chennai District,1,2
+Burma Colony,19,52.13,8758.12,7649.3,12.12,7770.2,8633.0,-11.5,,1.23,1.1,22.9,6,Mambalam,Chennai District,1,2
+VGP Selva Nagar,20,68.33,8269.65,7314.52,11.35,5585.06,7351.02,-31.85,,3.43,2.65,32.77,4,Velachery,Chennai District,1,2
+United India Colony,21,87.69,11363.38,10176.03,10.34,10380.77,11720.55,-13.57,,0.54,0.17,27.73,4,,Chennai District,1,2
+Puzhuthivakkam,22,60.85,7668.14,6872.73,10.05,6291.31,6711.28,-6.92,,2.79,1.53,44.75,5,Sholinganallur,Chennai District,1,2
+Collector Nagar,23,72.58,11001.16,9896.5,9.93,10242.67,7653.8,25.08,,0.84,0.21,32.2,6,Ambattur,Chennai District,2,2
+SIDCO Nagar,24,52.29,8158.61,7358.72,9.81,7113.99,6723.76,5.4,,0.43,0.39,34.74,6,,Chennai District,2,2
+Guindy,25,73.42,10677.57,9641.87,9.39,8152.25,7778.88,15.42,,0.58,1.41,43.4,13,Guindy,Chennai District,2,2
+I Block,26,72.99,11331.36,10267.43,9.31,10111.25,8550.61,15.16,,0.46,0.32,23.82,8,,Chennai District,2,2
+Sony Nagar,27,60.16,9180.05,8367.66,8.59,6421.15,8164.27,-28.36,,2.77,2.56,29.19,4,Velachery,Chennai District,1,2
+Mogappair East,28,60.63,9297.41,8512.0,8.19,9231.65,6293.39,31.24,,1.63,0.52,42.21,7,Ambattur,Chennai District,2,2
+Mannurpet,29,56.13,9039.17,8292.86,8.09,7594.91,5630.65,25.12,,1.76,0.61,34.97,10,Ambattur,Chennai District,2,2
+Mahalinga Puram,30,82.8,12306.46,11293.6,8.06,10242.52,9678.61,12.66,,0.78,0.69,37.54,10,Guindy,Chennai District,2,2
+Aziz Nagar,31,85.68,11686.62,10741.7,7.97,11056.38,10928.83,0.24,,0.51,0.28,28.79,9,Guindy,Chennai District,2,2
+West Saidapet,32,63.25,10479.29,9646.96,7.9,9635.62,,,,0.93,2.03,16.45,12,Mambalam,Chennai District,1,1
+Kamarajar Colony,33,76.09,10574.32,9750.92,7.77,10080.16,12455.79,-23.68,,0.42,0.34,21.26,5,Mambalam,Chennai District,1,2
+Nesapakkam,34,49.97,8364.96,7756.61,7.14,7457.01,9077.5,-22.03,,1.32,1.26,21.72,4,Mambalam,Chennai District,1,2
+Saidapet,35,59.78,10373.76,9704.87,6.44,8221.41,,,,0.53,2.03,21.93,6,Mambalam,Chennai District,1,1
+Thiyagaraya Nagar,36,85.61,11813.28,11060.5,6.31,10317.09,10138.27,3.87,,0.41,0.23,25.07,8,Guindy,Chennai District,2,2
+Majestic Colony,37,54.0,7847.57,7361.28,6.18,7006.69,8543.13,-22.3,,0.42,0.34,32.57,4,Maduravoyal,Chennai District,1,2
+NGO Colony,38,59.67,9347.59,8746.84,5.93,8988.24,9350.82,-4.56,,0.71,0.97,41.53,24,Alandur,Chennai District,1,2
+Golden George Nagar,39,57.05,8771.57,8255.94,5.85,8680.58,6439.5,25.43,,1.24,0.86,48.41,4,Ambattur,Chennai District,2,2
+Dr Ambedkar Nagar,40,60.44,8402.78,7965.66,4.96,7778.94,8777.39,-13.19,,1.02,0.87,53.02,7,Alandur,Chennai District,1,2
+Choolaimedu,41,69.49,10607.49,9978.14,4.94,9503.23,10968.3,-17.77,,1.04,0.78,29.74,6,,Chennai District,1,2
+Trustpuram,42,72.72,10136.23,9613.97,4.85,9481.89,11982.02,-26.99,,0.65,0.37,25.84,6,,Chennai District,1,2
+Rajalakshmi Nagar,43,58.38,8484.95,8196.61,3.34,6046.66,8675.64,-43.77,,2.33,2.26,36.21,5,Velachery,Chennai District,1,2
+Udhayam Nagar,44,53.84,8214.11,7952.2,3.06,5649.37,7577.17,-34.27,,4.24,1.73,44.9,4,Velachery,Chennai District,1,2
+Officers Colony,45,79.0,11440.75,11072.97,3.04,9695.06,8754.49,7.45,,0.67,1.09,27.62,9,,Chennai District,2,2
+Vadapalani,46,61.43,9522.57,9225.91,2.97,9921.89,12165.78,-23.05,,0.34,0.4,21.18,11,Mambalam,Chennai District,1,2
+Periamet,47,71.37,10945.71,10619.93,2.86,10844.34,,,,0.57,1.2,24.2,6,,Chennai District,1,1
+West Mambalam,48,76.99,10350.38,10072.02,2.69,9092.9,11926.38,-31.4,,0.93,0.9,18.59,9,Mambalam,Chennai District,1,2
+Perungudi,49,57.82,8024.79,7824.05,2.35,5459.71,7341.85,-35.41,,5.15,1.04,59.28,11,Sholinganallur,Chennai District,1,2
+Ashok Nagar,50,79.16,10154.75,9955.03,1.92,9936.15,11825.39,-19.28,,0.48,1.64,17.79,9,Mambalam,Chennai District,1,2
+Postal Colony,51,71.74,10248.68,10075.37,1.66,9185.99,10590.06,-15.77,,1.03,1.52,15.41,6,Mambalam,Chennai District,1,2
+Nanganallur,52,68.14,7962.39,7860.87,1.26,8387.2,8658.29,-5.35,,1.15,1.06,53.41,7,Alandur,Chennai District,1,2
+Little Mount,53,68.69,10529.25,10432.2,0.94,8238.8,,,,0.34,2.24,28.21,5,Guindy,Chennai District,1,1
+Sector 13,54,76.99,9889.79,9805.03,0.86,9338.98,12337.26,-32.35,,0.61,0.95,20.2,5,Mambalam,Chennai District,1,2
+Venus Colony,55,64.39,9114.51,9216.88,0.77,6674.93,7765.35,-39.18,,3.36,1.61,36.08,13,Sholinganallur,Chennai District,1,2
+Pondy Bazaar,56,88.15,12175.2,12069.22,0.74,9820.84,,,,0.54,0.44,32.85,6,Guindy,Chennai District,1,1
+Saligramam,57,58.8,8710.1,8651.14,0.63,9452.42,11253.05,-19.37,,0.6,0.81,24.29,10,Mambalam,Chennai District,1,2
+Kannammapet,58,65.26,10467.21,10416.37,0.44,8985.3,9891.54,-9.04,,0.81,1.08,17.07,7,Guindy,Chennai District,1,2
+Gill Nagar,59,71.88,10129.13,10055.35,0.07,8764.13,10308.16,-19.43,,1.27,1.31,28.72,5,,Chennai District,1,2

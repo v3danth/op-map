@@ -9,7 +9,9 @@ wheels/
 # Virtual environments
 .venv
 
-# Downloaded and derived data
+# Downloaded and derived data; the finished maps in out/ are kept in git
 data/
-out/
 cache/
+
+# macOS folder settings
+.DS_Store
